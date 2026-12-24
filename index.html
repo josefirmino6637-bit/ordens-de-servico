@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Ordens de Serviço</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Ordens de Serviço</h1>
+    <p>Assistência técnica — projeto de estudo e portfólio, dados fictícios salvos no navegador.</p>
+  </header>
+
+  <main>
+    <section class="painel" aria-label="Resumo das ordens de serviço">
+      <div class="cartao">
+        <span class="numero" id="totalAbertas">0</span>
+        <span class="rotulo">Ordens abertas</span>
+      </div>
+      <div class="cartao">
+        <span class="numero" id="totalAndamento">0</span>
+        <span class="rotulo">Em andamento</span>
+      </div>
+      <div class="cartao">
+        <span class="numero" id="totalProntas">0</span>
+        <span class="rotulo">Prontas p/ retirada</span>
+      </div>
+      <div class="cartao">
+        <span class="numero numero-valor" id="valorReceber">R$ 0,00</span>
+        <span class="rotulo">Valor a receber</span>
+      </div>
+    </section>
+
+    <div class="alerta-prazos" id="alertaPrazos" hidden></div>
+
+    <button type="button" class="botao-grande" id="btnAbrirOrdem">+ Nova ordem</button>
+
+    <section class="bloco" id="blocoFormulario" hidden>
+      <h2 id="tituloFormulario">Nova ordem de serviço</h2>
+      <form id="formOrdem">
+        <label for="cliente">Nome do cliente *</label>
+        <input type="text" id="cliente" name="cliente" required autocomplete="name">
+
+        <label for="telefone">Telefone / WhatsApp *</label>
+        <input type="tel" id="telefone" name="telefone" required placeholder="(11) 90000-0000" autocomplete="tel">
+
+        <div class="duas-colunas">
+          <div>
+            <label for="aparelho">Aparelho</label>
+            <select id="aparelho" name="aparelho">
+              <option value="celular">Celular</option>
+              <option value="tv">TV</option>
+              <option value="notebook">Notebook</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+          <div>
+            <label for="modelo">Marca / modelo</label>
+            <input type="text" id="modelo" name="modelo" placeholder="Ex.: Galaxy A54, TV 43 polegadas">
+          </div>
+        </div>
+
+        <label for="defeito">Defeito relatado *</label>
+        <textarea id="defeito" name="defeito" rows="3" required placeholder="Ex.: tela quebrada, não liga, sem imagem"></textarea>
+
+        <div class="duas-colunas">
+          <div>
+            <label for="valor">Valor do serviço (R$)</label>
+            <input type="number" id="valor" name="valor" min="0" step="0.01" placeholder="0,00">
+          </div>
+          <div>
+            <label for="entrada">Entrada / sinal (R$)</label>
+            <input type="number" id="entrada" name="entrada" min="0" step="0.01" placeholder="0,00">
+          </div>
+        </div>
+
+        <div class="duas-colunas">
+          <div>
+            <label for="prazo">Prazo previsto</label>
+            <input type="date" id="prazo" name="prazo">
+          </div>
+          <div>
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="recebido">Recebido</option>
+              <option value="analise">Em análise</option>
+              <option value="aguardando-peca">Aguardando peça</option>
+              <option value="conserto">Em conserto</option>
+              <option value="pronto">Pronto</option>
+              <option value="entregue">Entregue</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="acoes-form">
+          <button type="submit" class="botao-principal" id="btnSalvar">Salvar ordem</button>
+          <button type="button" class="botao-secundario" id="btnCancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="bloco" aria-label="Buscar ordens de serviço">
+      <h2>Minhas ordens</h2>
+
+      <label for="busca">Buscar por cliente, aparelho ou número da ordem</label>
+      <input type="search" id="busca" placeholder="Digite para buscar...">
+
+      <label for="filtroStatus">Status</label>
+      <select id="filtroStatus">
+        <option value="">Todos</option>
+        <option value="recebido">Recebido</option>
+        <option value="analise">Em análise</option>
+        <option value="aguardando-peca">Aguardando peça</option>
+        <option value="conserto">Em conserto</option>
+        <option value="pronto">Pronto</option>
+        <option value="entregue">Entregue</option>
+      </select>
+
+      <p class="contador" id="contador" aria-live="polite"></p>
+      <div id="listaOrdens"></div>
+      <p class="vazio" id="mensagemVazia" hidden>Nenhuma ordem encontrada. Abra uma nova ordem ou ajuste a busca.</p>
+    </section>
+
+    <section class="bloco" aria-label="Outras ações">
+      <button type="button" class="botao-secundario botao-largo" id="btnExportar">📥 Exportar planilha (CSV)</button>
+      <button type="button" class="botao-secundario botao-largo" id="btnRestaurar">Restaurar dados de exemplo</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Feito por José Firmino — projeto de estudo em HTML, CSS e JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
