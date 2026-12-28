@@ -1,5 +1,7 @@
 # Controle de Ordens de Serviço
 
+![Tela do projeto](print-tela.png)
+
 ![Tela do projeto](docs/screenshot.svg)
 
 Sistema web simples para controlar as ordens de serviço de uma assistência técnica: celular, TV, notebook e outros aparelhos. Feito em HTML, CSS e JavaScript puro, sem bibliotecas.
